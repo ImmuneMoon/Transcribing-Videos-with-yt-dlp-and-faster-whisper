@@ -106,25 +106,42 @@ Each tool gets its own folder with its own **virtual environment** (venv): a pri
 
 ## 3. Install yt-dlp
 
-1. Open **PowerShell** and make a folder with a venv inside it:
+1. Open **PowerShell** (press the **Windows key**, type `powershell`, and press **Enter**) and make a folder with a venv inside it:
    ```powershell
    mkdir C:\Tools\yt-dlp
    cd C:\Tools\yt-dlp
    py -m venv .venv
    ```
+   `mkdir` makes the folder, and `cd` moves this window into it. `py -m venv .venv` makes the venv: `py` is Windows' Python launcher, `-m venv` runs Python's venv maker, and `.venv` is the name of the folder it makes.
+   - **Went well:** `mkdir` prints a short table naming the new `yt-dlp` folder, the other two lines print nothing, and the prompt ends in `C:\Tools\yt-dlp>`.
+   - **If you see** `An item with the specified name C:\Tools\yt-dlp already exists`, the folder is already there. Carry on with the other two lines.
+   - **If you see** `The term 'py' is not recognized`, Python isn't installed yet (Section 2).
+   - **The window:** keep it open for the next steps.
 2. Turn the venv on for this window:
    ```powershell
    .\.venv\Scripts\Activate.ps1
    ```
+   `Activate.ps1` is the venv's own switch-on script. While it's on, `python` and `yt-dlp` mean the copies in this folder.
+
    Your prompt now starts with `(.venv)`. If PowerShell refuses to run the script, see [Python and Node Tool Environments](https://github.com/ImmuneMoon/Python-and-Node-Tool-Environments#7-activate-a-venv-and-the-powershell-script-error), or skip this step and type the full path instead ([Section 6 of that guide](https://github.com/ImmuneMoon/Python-and-Node-Tool-Environments#6-run-a-venv-without-activating-it) explains how), such as `C:\Tools\yt-dlp\.venv\Scripts\yt-dlp.exe`.
+   - **If you see** `cannot be loaded because running scripts is disabled on this system`, that's PowerShell refusing the script. Use one of the two fixes above.
+   - **The window:** the venv is on only in this window, and closing it turns it off. Next time, open PowerShell, run `cd C:\Tools\yt-dlp`, and run this line again.
 3. Install yt-dlp with its recommended extras:
    ```powershell
    python -m pip install -U "yt-dlp[default]"
    ```
+   `python -m pip install` downloads a package into the venv, `-U` upgrades it if it's already there, and `[default]` adds yt-dlp's recommended extras.
+   - **Went well:** the last line starts with `Successfully installed` and includes `yt-dlp` with its version. A `[notice] A new release of pip is available` line is harmless.
+   - **If you see** `ERROR: Could not find a version that satisfies the requirement`, check the command was copied exactly, and that your Python is 3.11 or newer (`python --version` prints it).
+   - **The window:** keep it open.
 4. Check it works:
    ```powershell
    yt-dlp --version
    ```
+   This prints the version you installed.
+   - **Went well:** one line with a version made of its release date, in the form `YYYY.MM.DD`.
+   - **If you see** `The term 'yt-dlp' is not recognized`, the venv isn't on in this window. Run step 2 again.
+   - **The window:** you can close it now, or keep it open for Section 4.
 
 On macOS and Linux, use `python3 -m venv .venv`, then `source .venv/bin/activate`.
 
@@ -137,7 +154,7 @@ Before installing any package, it's worth a quick check that it's the real one. 
 For full YouTube support, yt-dlp needs two more things:
 
 - **yt-dlp-ejs**, a set of helper scripts. The `[default]` extra in step 3 already installed it.
-- **A JavaScript runtime** to run them. **Deno** is recommended, and it's the only one yt-dlp uses without being told. Install it from [Deno's installation page](https://docs.deno.com/runtime/getting_started/installation/).
+- **A JavaScript runtime** to run them. **Deno** is recommended, and it's the only one yt-dlp uses without being told. Install it from [Deno's installation page](https://docs.deno.com/runtime/getting_started/installation/): click the link to open it in your web browser, and follow its steps for Windows. Then open a **new** PowerShell window, so it can find Deno, and turn the yt-dlp venv on again (`cd C:\Tools\yt-dlp`, then `.\.venv\Scripts\Activate.ps1`).
 
 Already have **Node.js** 22 or newer? You can use it instead by adding `--js-runtimes node` to your yt-dlp commands. To install Node, see [Section 1 of Building Firebase Apps in Google Antigravity IDE](https://github.com/ImmuneMoon/Building-Firebase-Apps-in-Google-Antigravity-IDE#1-local-runtime-environment-setup).
 
@@ -145,11 +162,14 @@ Other sites don't need this.
 
 ### 3.2 Keep it updated
 
-Sites change often, and an old yt-dlp is the most common reason a download stops working. To update, run the install command from step 3 again, with the venv turned on:
+Sites change often, and an old yt-dlp is the most common reason a download stops working. To update, run the install command from step 3 again, with the venv turned on (in PowerShell, `cd C:\Tools\yt-dlp`, then `.\.venv\Scripts\Activate.ps1`):
 
 ```powershell
 python -m pip install -U "yt-dlp[default]"
 ```
+
+- **Went well:** `Successfully installed` with the new version, or lines saying `Requirement already satisfied` if you already have the latest.
+- **The window:** keep it open if you're downloading next. Otherwise it can be closed.
 
 The built-in `yt-dlp -U` updater is for the standalone `.exe`. For a pip install, yt-dlp's README says to re-run the command you installed it with.
 
@@ -157,11 +177,16 @@ The built-in `yt-dlp -U` updater is for the standalone `.exe`. For a pip install
 
 ## 4. Download Audio Only
 
-Turn the venv on first (Section 3, step 2), then go to the folder where you want the audio saved:
+Turn the venv on first (Section 3, step 2). In a new PowerShell window (press the **Windows key**, type `powershell`, and press **Enter**), that's `cd C:\Tools\yt-dlp`, then `.\.venv\Scripts\Activate.ps1`. Then go to the folder where you want the audio saved:
 
 ```powershell
 cd "<your-folder>"
 ```
+
+`cd` moves this window into your folder, and the quotes allow spaces in its name. To get a folder's path, open it in File Explorer, click in the address bar at the top, and copy the text there (**Ctrl+C**).
+
+- **Went well:** the prompt still starts with `(.venv)` and ends with your folder's path.
+- **If you see** `Cannot find path ... because it does not exist`, check the path, or make the folder in File Explorer first.
 
 ### 4.1 Check what you're getting
 
@@ -171,11 +196,19 @@ cd "<your-folder>"
 yt-dlp --no-playlist -O title -O duration_string -O uploader "<video-url>"
 ```
 
+Each `-O` names one detail to print: the title, the length, and the channel or person who uploaded it.
+
+- **Went well:** three lines: the video's title, its length (such as `12:34`), and the uploader's name.
+- **If you see** a line starting `ERROR:`, check the address is complete and inside the quotes. For YouTube, also check Sections 3.1 and 3.2.
+
 Printing implies **simulate**, so nothing is saved. To see every format the site offers, with its file type and size:
 
 ```powershell
 yt-dlp --no-playlist -F "<video-url>"
 ```
+
+- **Went well:** a table whose header starts with `ID`, `EXT` and `RESOLUTION`. The audio formats say `audio only`.
+- **The window:** keep it open for the download.
 
 ### 4.2 Download the audio
 
@@ -190,11 +223,18 @@ yt-dlp -f "bestaudio[ext=m4a]" --no-playlist -o "talk.%(ext)s" "<video-url>"
 | `-o "talk.%(ext)s"` | Names the file. `%(ext)s` is replaced with the real file type, so this saves `talk.m4a`. |
 | `"<video-url>"` | Keep the quotes. Links often contain `&`, which the terminal would otherwise treat as a command. |
 
+- **Went well:** a line starting `[download] Destination: talk.m4a`, then progress lines that reach `100%`. `talk.m4a` is in your folder.
+- **If you see** `ERROR:` and **Requested format is not available**, use the fallback below.
+- **If you see** a YouTube warning about a **JavaScript runtime**, see Section 3.1.
+- **The window:** keep it open until it's back at the prompt. Closing it stops the download; running the same command again carries on from where it stopped.
+
 If a video has no `m4a` audio, add a fallback after a `/`. yt-dlp tries each choice in order:
 
 ```powershell
 yt-dlp -f "bestaudio[ext=m4a]/bestaudio" --no-playlist "<video-url>"
 ```
+
+This is the same download, but if there's no `m4a` audio it takes the best audio of any type. With no `-o`, the file gets yt-dlp's default name (Section 4.3).
 
 The fallback is often a `.webm` file, which faster-whisper also reads.
 
@@ -237,29 +277,44 @@ yt-dlp -f "bestaudio[ext=m4a]" --download-archive done.txt "<playlist-url>"
 
 yt-dlp records each video's ID in `done.txt` and skips those IDs next time.
 
+- **Went well:** each video gets its own `[download] Destination:` line and progress. On a re-run, finished ones say `has already been recorded in the archive`.
+- **The window:** keep it open until it's back at the prompt. Closing it stops the downloads, and a re-run skips the ones already finished.
+
 ### 4.6 Your own YouTube videos
 
-If you uploaded the video, you don't need yt-dlp. In **YouTube Studio**, go to **Content**, open the video's **Options** menu (three dots) and choose **Download**. It gives you an MP4 at 720p or 360p, depending on the video. **Google Takeout** can download all your uploads at once.
+If you uploaded the video, you don't need yt-dlp. In **YouTube Studio**, go to **Content**, open the video's **Options** menu (three dots) and choose **Download**. To get there, open your web browser, click in the address bar at the top, type `studio.youtube.com`, and press **Enter**. Sign in with the Google account that owns the channel. Click **Content** in the menu on the left, find your video by its title, and point at it to show its **Options** button. The file goes to your browser's downloads folder. It gives you an MP4 at 720p or 360p, depending on the video. **Google Takeout** (`takeout.google.com`, signed in with the same account) can download all your uploads at once.
 
 ---
 
 ## 5. Install faster-whisper
 
-1. Open a **new** PowerShell window, so the yt-dlp venv isn't on, and make a second folder:
+1. Open a **new** PowerShell window (press the **Windows key**, type `powershell`, and press **Enter**), so the yt-dlp venv isn't on, and make a second folder:
    ```powershell
    mkdir C:\Tools\faster-whisper
    cd C:\Tools\faster-whisper
    py -m venv .venv
    .\.venv\Scripts\Activate.ps1
    ```
+   These are the same steps as Section 3, for the `faster-whisper` folder: make it, move into it, make the venv, and turn it on.
+   - **Went well:** the prompt starts with `(.venv)` and ends in `C:\Tools\faster-whisper>`.
+   - **If you see** `cannot be loaded because running scripts is disabled on this system`, see Section 3, step 2.
+   - **The window:** keep it open for the next steps.
 2. Install faster-whisper, with PyAV held below version 19:
    ```powershell
    python -m pip install faster-whisper "av<19"
    ```
+   This installs faster-whisper and the packages it needs. `"av<19"` asks for any PyAV version below 19. Keep the quotes, because PowerShell treats a bare `<` as an error.
+   - **Went well:** it downloads several packages, which can take a few minutes, and the last line starts with `Successfully installed`, including `faster-whisper-` and an `av-` version below 19.
+   - **If you see** `ERROR: Could not find a version that satisfies the requirement`, check the command was copied exactly, and that your Python is 3.11 or newer.
+   - **The window:** keep it open.
 3. Check it imports:
    ```powershell
    python -c "import faster_whisper; print(faster_whisper.__version__)"
    ```
+   `python -c` runs the bit of Python inside the quotes: it loads faster-whisper and prints its version.
+   - **Went well:** one line with the version, such as `1.2.1`.
+   - **If you see** `ModuleNotFoundError: No module named 'faster_whisper'`, the venv isn't on in this window, or step 2 didn't finish. Turn the venv on and run step 2 again.
+   - **The window:** keep it open for Section 6, or close it. To come back, open PowerShell, run `cd C:\Tools\faster-whisper`, then `.\.venv\Scripts\Activate.ps1`.
 
 You don't need to install ffmpeg. PyAV includes FFmpeg's libraries, so faster-whisper can read `.m4a`, `.mp3`, `.mp4`, `.mkv`, `.webm` and other common files on its own.
 
@@ -272,6 +327,10 @@ You don't need to install ffmpeg. PyAV includes FFmpeg's libraries, so faster-wh
 ### 6.1 The script
 
 Save this as `C:\Tools\faster-whisper\transcribe.py`:
+
+1. Open **Notepad**: press the **Windows key**, type `notepad`, and press **Enter**.
+2. Copy the whole script below and paste it into Notepad (**Ctrl+V**).
+3. Click **File**, then **Save as**. Go to `C:\Tools\faster-whisper`, set **Save as type** to `All files (*.*)`, type `transcribe.py` as the **File name**, and click **Save**. Without the **All files** setting, Notepad may add `.txt` to the end of the name.
 
 ```python
 """Transcribe one audio or video file to timestamped text."""
@@ -312,18 +371,27 @@ What it does:
 
 ### 6.2 Run it
 
-With the faster-whisper venv on:
+With the faster-whisper venv on (in a new PowerShell window, `cd C:\Tools\faster-whisper`, then `.\.venv\Scripts\Activate.ps1`):
 
 ```powershell
 cd C:\Tools\faster-whisper
 python transcribe.py "<your-folder>\talk.m4a"
 ```
 
+`python transcribe.py` runs the script, and the quoted path is the file to transcribe.
+
 It writes `talk.txt` next to the audio file, with lines like:
 
 ```
 [0:00:04 -> 0:00:09] Thanks for coming, everyone. Today I want to talk about...
 ```
+
+- **Went well:** lines like that appear a few at a time, and the last line starts with `Saved`, naming `talk.txt` and the audio's length.
+- **If nothing prints for a few minutes** on the first run, it's downloading the model (Section 6.3). Wait.
+- **If you see** `ModuleNotFoundError: No module named 'faster_whisper'`, the venv isn't on in this window.
+- **If you see** `No such file or directory`, check the path to the audio file.
+- **If you see** `TypeError` and `metadata_errors`, see the first row of Section 12.
+- **The window:** keep it open until the `Saved` line. Closing it stops the job and leaves a half-finished `talk.txt`.
 
 ### 6.3 The first run downloads the model
 
@@ -336,13 +404,17 @@ The first time you use a model, faster-whisper downloads it from the **Hugging F
 | **To stay offline** | Pass `local_files_only=True` to `WhisperModel`. It then fails instead of trying to download |
 | **To free space** | Delete the model's `models--...` folder. It downloads again if you use it later |
 
-On Windows, you may see a warning that the cache can't use **symlinks**. It's harmless: files are copied instead, which uses a little more space. Turning on Windows **Developer Mode** removes it, or you can hide it by setting `HF_HUB_DISABLE_SYMLINKS_WARNING` to `1`.
+To open that folder, press **Windows key + E** to open File Explorer, click in the address bar at the top, type `%USERPROFILE%\.cache\huggingface\hub`, and press **Enter**.
+
+On Windows, you may see a warning that the cache can't use **symlinks**. It's harmless: files are copied instead, which uses a little more space. Turning on Windows **Developer Mode** removes it (press the **Windows key**, type `developer`, open the developer settings result, and turn on **Developer Mode** (unsure of the page's name on your Windows version)), or you can hide it by setting `HF_HUB_DISABLE_SYMLINKS_WARNING` to `1`.
 
 ---
 
 ## 7. Choose a Model
 
 Bigger models are more accurate and slower. Pass the name as the first argument to `WhisperModel`.
+
+To change it, open the script in Notepad (**File**, then **Open**, go to `C:\Tools\faster-whisper`, set the file type box to `All files (*.*)`, and open `transcribe.py`). Replace `distil-small.en` inside the quotes with the new name, and save with **Ctrl+S**.
 
 | Model | Languages | Good for |
 |---|---|---|
@@ -381,7 +453,7 @@ model = WhisperModel("large-v3", device="cuda", compute_type="float16")
 
 - **cuBLAS for CUDA 12** and **cuDNN 9 for CUDA 12.** The current CTranslate2 (the engine underneath faster-whisper) supports only these.
 - **On older CUDA versions,** faster-whisper's README says to install an older CTranslate2: `3.24.0` for CUDA 11 with cuDNN 8, or `4.4.0` for CUDA 12 with cuDNN 8.
-- **On Windows,** install them from NVIDIA's own CUDA and cuDNN downloads, and make sure their `bin` folders are on your `PATH`. faster-whisper's README also points to a third-party archive of the libraries (Purfview's whisper-standalone-win). Check where anything comes from before you run it.
+- **On Windows,** install them from NVIDIA's own CUDA and cuDNN downloads, and make sure their `bin` folders are on your `PATH`. To add a folder to `PATH`: press the **Windows key**, type `environment`, choose **Edit environment variables for your account**, click **Path** under your user variables, then **Edit**, **New**, paste the `bin` folder's path, and click **OK** in each window. Then open a new PowerShell window. faster-whisper's README also points to a third-party archive of the libraries (Purfview's whisper-standalone-win). Check where anything comes from before you run it.
 - **On Linux,** the README shows installing them with pip (`nvidia-cublas-cu12` and `nvidia-cudnn-cu12==9.*`) and setting `LD_LIBRARY_PATH`.
 
 faster-whisper's GPU support is for NVIDIA cards through CUDA. On a Mac, use the CPU settings.
@@ -404,7 +476,7 @@ Speed depends on your processor, the model, and how much talking there is. To go
 
 This script transcribes every audio and video file in a folder into a `Transcripts` folder beside them. It **skips files that already have a transcript**, so you can stop it at any time and run it again to carry on. It reads the audio with PyAV itself, so it works with any PyAV version.
 
-Save it as `C:\Tools\faster-whisper\transcribe_folder.py`:
+Save it as `C:\Tools\faster-whisper\transcribe_folder.py`, in Notepad as in Section 6.1:
 
 ```python
 """Transcribe every audio or video file in a folder, skipping finished ones.
@@ -476,12 +548,20 @@ if __name__ == "__main__":
     main()
 ```
 
-Run it with the faster-whisper venv on:
+Run it with the faster-whisper venv on (in a new PowerShell window, `cd C:\Tools\faster-whisper`, then `.\.venv\Scripts\Activate.ps1`):
 
 ```powershell
 cd C:\Tools\faster-whisper
 python transcribe_folder.py "<your-folder>"
 ```
+
+`python transcribe_folder.py` runs the folder script, and the quoted path is the folder to work through.
+
+- **Went well:** first `... file(s) found`, then for each file `transcribing:` and its name, and `done:` with the audio's length. Files already done say `skip (already done):`. The transcripts are in a `Transcripts` folder inside your folder.
+- **If you see** `0 file(s) found`, check the folder's path, and that the files end in one of the types in the script's `MEDIA` list.
+- **If you see** `FAILED:` and a file's name, that file has a problem (see Section 12). The others carry on.
+- **If you see** `The system cannot find the path specified`, the folder's path is wrong.
+- **The window:** keep it open until it's back at the prompt. To stop early, press **Ctrl+C** or close the window: finished transcripts are kept, and a re-run carries on.
 
 How it stays safe to stop and restart:
 
@@ -500,7 +580,7 @@ Transcription keeps your CPU busy. Run it at a lower priority and Windows gives 
 
 ### 10.1 Command Prompt
 
-`start /low` runs a program at **Low** priority (Windows calls it **Idle**):
+`start /low` runs a program at **Low** priority (Windows calls it **Idle**). Open **Command Prompt** for this: press the **Windows key**, type `cmd`, and press **Enter**.
 
 ```cmd
 cd /d C:\Tools\faster-whisper
@@ -509,7 +589,15 @@ start "" /low /wait .venv\Scripts\python.exe transcribe_folder.py "<your-folder>
 
 The empty `""` is the window title. `start` treats the first quoted item as a title, so without it, `start` would take your first quoted path as the title instead. `/wait` waits for the job to finish. `/belownormal` is a middle ground.
 
+`cd /d` moves to the folder (`/d` lets it change drive as well). The `start` line runs the venv's own Python on the folder script, so you don't need to turn the venv on.
+
+- **Went well:** `start` opens the job in a **second window**, which shows the same lines as Section 9 and closes by itself when the job ends.
+- **If the second window closes at once,** an error flashed past. Run the Section 9 command in PowerShell to read it.
+- **The window:** leave both windows open until the job ends. Closing the second one stops the job; finished transcripts are kept.
+
 ### 10.2 PowerShell
+
+Run it in a PowerShell window (press the **Windows key**, type `powershell`, and press **Enter**).
 
 ```powershell
 cd C:\Tools\faster-whisper
@@ -520,9 +608,15 @@ $p.PriorityClass = 'BelowNormal'
 $p.WaitForExit()
 ```
 
+- `$py` holds the path to the venv's own Python, and `$jobArgs` the script and folder to give it.
+- `Start-Process ... -NoNewWindow -PassThru` starts the job in this same window and hands it back as `$p`.
+- `$p.PriorityClass = 'BelowNormal'` lowers its priority, and `$p.WaitForExit()` waits until it ends.
+
+**Went well:** the same lines as Section 9. **The window:** keep it open until it's back at the prompt; closing it stops the job.
+
 Use `'Idle'` instead of `'BelowNormal'` to run only when the PC is otherwise idle. Keep the inner double quotes around the folder: `Start-Process` needs them for paths with spaces.
 
-You can also change a running job's priority in **Task Manager**: on the **Details** tab, right-click `python.exe` and choose **Set priority**.
+You can also change a running job's priority in **Task Manager** (press **Ctrl+Shift+Esc** to open it): on the **Details** tab, right-click `python.exe` and choose **Set priority**. In Windows 11, the tabs are listed down the left side. A venv's Python shows as two `python.exe` rows, the venv's starter and the real Python it runs, so set the priority on both. Windows may ask you to confirm the change (unsure of the wording).
 
 On macOS and Linux, start it with `nice -n 19 python transcribe_folder.py "<your-folder>"`.
 
