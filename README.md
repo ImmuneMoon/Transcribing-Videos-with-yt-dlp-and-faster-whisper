@@ -601,20 +601,19 @@ Run it in a PowerShell window (press the **Windows key**, type `powershell`, and
 
 ```powershell
 cd C:\Tools\faster-whisper
-$py = '.\.venv\Scripts\python.exe'
-$jobArgs = 'transcribe_folder.py', '"<your-folder>"'
-$p = Start-Process $py -ArgumentList $jobArgs -NoNewWindow -PassThru
-$p.PriorityClass = 'BelowNormal'
-$p.WaitForExit()
+(Get-Process -Id $PID).PriorityClass = 'BelowNormal'
+.\.venv\Scripts\python.exe transcribe_folder.py "<your-folder>"
 ```
 
-- `$py` holds the path to the venv's own Python, and `$jobArgs` the script and folder to give it.
-- `Start-Process ... -NoNewWindow -PassThru` starts the job in this same window and hands it back as `$p`.
-- `$p.PriorityClass = 'BelowNormal'` lowers its priority, and `$p.WaitForExit()` waits until it ends.
+- `cd` moves to the folder with the script.
+- `(Get-Process -Id $PID).PriorityClass = 'BelowNormal'` lowers the priority of this PowerShell window itself. `$PID` is the window's own process number. It prints nothing.
+- The last line runs the job as in Section 9. A program started from a lowered window starts at the same lower priority, and that includes the real Python that the venv's starter runs behind the scenes.
 
-**Went well:** the same lines as Section 9. **The window:** keep it open until it's back at the prompt; closing it stops the job.
+**Went well:** the same lines as Section 9. **The window:** keep it open until it's back at the prompt; closing it stops the job. Everything else you run in this window also runs at the lower priority, so close it when the job ends and use a new window for other work.
 
-Use `'Idle'` instead of `'BelowNormal'` to run only when the PC is otherwise idle. Keep the inner double quotes around the folder: `Start-Process` needs them for paths with spaces.
+Use `'Idle'` instead of `'BelowNormal'` to run only when the PC is otherwise idle.
+
+> **Why not lower the job after it starts?** A venv's Python is two programs: the venv's starter (`.venv\Scripts\python.exe`) and the real Python it runs. Lowering the one you started changes only the starter, and the real Python keeps working at Normal priority. Lowering the window first avoids that.
 
 You can also change a running job's priority in **Task Manager** (press **Ctrl+Shift+Esc** to open it): on the **Details** tab, right-click `python.exe` and choose **Set priority**. In Windows 11, the tabs are listed down the left side. A venv's Python shows as two `python.exe` rows, the venv's starter and the real Python it runs, so set the priority on both. Windows may ask you to confirm the change (unsure of the wording).
 
